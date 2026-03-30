@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的AI变强计划 - 6个月24周学习路线图</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121820;
+      --surface-hover: #1a2230;
+      --border: #2a3544;
+      --text: #e8eef5;
+      --muted: #8b9bb4;
+      --accent: #3d9eff;
+      --accent-soft: rgba(61, 158, 255, 0.15);
+      --accent-glow: rgba(61, 158, 255, 0.35);
+      --success: #3dd68c;
+      --success-bg: rgba(61, 214, 140, 0.12);
+      --danger: #f87171;
+      --radius: 8px;
+      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "Cascadia Code", "Consolas", "SF Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    /* 顶部标题 */
+    .app-header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #0f1620 0%, var(--bg) 100%);
+      padding: 1rem 1.25rem 1.1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .app-header h1 {
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .app-header .sub {
+      margin-top: 0.35rem;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 三栏主布局 */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(280px, 340px) 1fr;
+      grid-template-rows: 1fr;
+      min-height: calc(100vh - 72px);
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 1100px) {
+      .layout {
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .col-mid {
+        grid-column: 1 / -1;
+        border-right: none !important;
+        border-bottom: 1px solid var(--border);
+      }
+      .col-side {
+        max-height: 40vh;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .col-side { max-height: 220px; }
+    }
+
+    .col-side {
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      overflow-y: auto;
+      position: sticky;
+      top: 72px;
+      align-self: start;
+      max-height: calc(100vh - 72px);
+    }
+
+    .col-mid {
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 72px);
+    }
+
+    .col-main {
+      padding: 1rem 1.25rem 2rem;
+      overflow-y: auto;
+      max-height: calc(100vh - 72px);
+    }
+
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    /* 阶段列表 */
+    .phase-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .phase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .phase-head:hover { background: var(--surface-hover); }
+    .phase-head.active {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding-left: calc(0.85rem - 3px);
+    }
+    .phase-head .chev {
+      color: var(--muted);
+      font-size: 10px;
+      transition: transform 0.2s;
+    }
+    .phase-item.collapsed .chev { transform: rotate(-90deg); }
+    .phase-item.collapsed .phase-weeks { display: none; }
+
+    .phase-weeks { padding: 0 0.5rem 0.65rem; }
+    .week-pill {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.4rem 0.65rem;
+      margin: 2px 0;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .week-pill:hover { background: var(--surface-hover); color: var(--text); }
+    .week-pill.current {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .custom-cat-block {
+      padding: 0.75rem 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .custom-cat-list { margin-top: 0.5rem; }
+    .custom-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0.25rem 0;
+    }
+
+    /* 周切换条 */
+    .week-strip-wrap { overflow-x: auto; }
+    .week-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .week-tab {
+      min-width: 42px;
+      padding: 0.45rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .week-tab:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .week-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-glow);
+      font-weight: 600;
+    }
+
+    /* 统计进度条 */
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.85rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+      font-size: 12px;
+    }
+    .stat-row span:last-child {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .bar {
+      height: 6px;
+      background: #1e2836;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #6ec1ff);
+      border-radius: 3px;
+      transition: width 0.35s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+    .btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--accent); }
+    .btn.primary {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn.danger {
+      border-color: rgba(248, 113, 113, 0.5);
+      color: var(--danger);
+    }
+    .btn.small { padding: 0.3rem 0.55rem; font-size: 11px; }
+
+    .task-list-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .task-list-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* 任务行 */
+    .task-item {
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      gap: 0.5rem 0.65rem;
+      align-items: start;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      position: relative;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .task-item:hover {
+      border-color: #3d4f66;
+    }
+    .task-item:hover .task-actions,
+    .task-item:focus-within .task-actions { opacity: 1; pointer-events: auto; }
+
+    .task-item.done {
+      background: var(--success-bg);
+      border-color: rgba(61, 214, 140, 0.35);
+    }
+    .task-item.done .task-body {
+      color: var(--success);
+      text-decoration: line-through;
+    }
+
+    .task-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+    .batch-check {
+      width: 16px;
+      height: 16px;
+      margin-top: 4px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      opacity: 0.65;
+    }
+    .task-item:hover .batch-check { opacity: 1; }
+
+    .task-body-wrap { min-width: 0; }
+    .task-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      font-family: var(--mono);
+    }
+    .task-body { font-size: 13.5px; word-break: break-word; }
+
+    .task-note-area {
+      grid-column: 1 / -1;
+      margin-top: 0.4rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+    }
+    .task-note-area label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 500;
+    }
+    .task-note-input {
+      width: 100%;
+      min-height: 56px;
+      max-height: 200px;
+      padding: 0.45rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .task-note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-glow);
+    }
+    .task-item.done .task-note-input {
+      color: var(--text);
+      text-decoration: none;
+      opacity: 0.95;
+    }
+
+    .task-right {
+      text-align: right;
+      min-width: 140px;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .task-item.done .task-right { color: var(--success); }
+
+    .task-actions {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: flex;
+      gap: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s;
+    }
+    .task-actions .btn { padding: 0.2rem 0.45rem; font-size: 11px; }
+
+    .batch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 0.5rem 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .batch-bar label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    /* 弹窗 */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+    }
+    .modal h3 {
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    .modal-body { padding: 1rem 1.1rem; }
+    .field { margin-bottom: 0.85rem; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .modal-footer {
+      padding: 0.75rem 1.1rem 1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-actions {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .empty-hint {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>我的AI变强计划 - 6个月24周学习路线图（海思NPU+大模型+端云协同）</h1>
+    <p class="sub">本地存储 · 刷新不丢 · 工程师极简视图</p>
+  </header>
+
+  <div class="layout">
+    <aside class="col-side" id="sidebar"></aside>
+
+    <section class="col-mid">
+      <div>
+        <div class="section-title">周切换（1–24）</div>
+        <div class="week-strip-wrap">
+          <div class="week-strip" id="weekStrip"></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">完成率</div>
+        <div class="stat-card">
+          <div class="stat-row"><span>本周</span><span id="statWeekPct">0%</span></div>
+          <div class="bar"><i id="statWeekBar" style="width:0%"></i></div>
+        </div>
+        <div class="stat-card" style="margin-top:0.5rem">
+          <div class="stat-row"><span>当前阶段</span><span id="statPhasePct">0%</span></div>
+          <div class="bar"><i id="statPhaseBar" style="width:0%"></i></div>
+        </div>
+        <div class="stat-card" style="margin-top:0.5rem">
+          <div class="stat-row"><span>整体计划</span><span id="statAllPct">0%</span></div>
+          <div class="bar"><i id="statAllBar" style="width:0%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="col-main">
+      <div class="task-list-header">
+        <h2 id="weekTitle">第 1 周</h2>
+        <div class="toolbar">
+          <button type="button" class="btn primary small" id="btnAddTask">＋ 自定义任务</button>
+          <button type="button" class="btn small" id="btnAddCategory">＋ 自定义分类</button>
+        </div>
+      </div>
+      <div class="batch-bar">
+        <label><input type="checkbox" id="batchSelectAll" /> 全选（仅批量操作列，与打卡无关）</label>
+        <button type="button" class="btn small" id="btnBatchCheck">批量打卡</button>
+        <button type="button" class="btn small danger" id="btnBatchUncheck">批量取消</button>
+        <button type="button" class="btn small danger" id="btnBatchDelete">批量删除</button>
+      </div>
+      <div id="taskList"></div>
+      <div class="footer-actions">
+        <button type="button" class="btn danger small" id="btnClearAll">清空全部本地数据…</button>
+        <span style="margin-left:0.75rem">将清除打卡、自定义任务与分类（需确认）</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- 添加 / 编辑任务 -->
+  <div class="modal-backdrop" id="modalTask" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTaskTitle">添加自定义任务</h3>
+      <div class="modal-body">
+        <div class="field">
+          <label>所属阶段</label>
+          <select id="fPhase"></select>
+        </div>
+        <div class="field">
+          <label>周数（1–24）</label>
+          <input type="number" id="fWeek" min="1" max="24" value="1" />
+        </div>
+        <div class="field">
+          <label>星期</label>
+          <select id="fDay"></select>
+        </div>
+        <div class="field">
+          <label>任务内容</label>
+          <textarea id="fContent" placeholder="输入任务描述…"></textarea>
+        </div>
+        <div class="field">
+          <label>自定义分类（可选）</label>
+          <select id="fCat"><option value="">（无）</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="modalTask">取消</button>
+        <button type="button" class="btn primary" id="btnSaveTask">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 添加分类 -->
+  <div class="modal-backdrop" id="modalCat" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>添加自定义分类</h3>
+      <div class="modal-body">
+        <div class="field">
+          <label>分类名称</label>
+          <input type="text" id="fCatName" placeholder="例如：论文阅读 / 开源贡献" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close="modalCat">取消</button>
+        <button type="button" class="btn primary" id="btnSaveCat">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'ai-plan-checkin-v2';
+  var WEEKDAYS = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+
+  var PHASES = [
+    { name: '阶段1：海思端侧筑基期（1–4周）', weeks: [1, 2, 3, 4] },
+    { name: '阶段2：海思专家进阶期（5–8周）', weeks: [5, 6, 7, 8] },
+    { name: '阶段3：大模型轻量化拓展期（9–12周）', weeks: [9, 10, 11, 12] },
+    { name: '阶段4：端云协同+项目实战期（13–20周）', weeks: [13, 14, 15, 16, 17, 18, 19, 20] },
+    { name: '阶段5：面试冲刺期（21–24周）', weeks: [21, 22, 23, 24] }
+  ];
+
+  /** 内置计划：每周为 { day: 星期标签, text: 任务正文 }[] */
+  var BUILTIN_WEEKS = {};
+
+  function setWeek(n, rows) {
+    BUILTIN_WEEKS[n] = rows;
+  }
+
+  // —— 阶段1 ——
+  setWeek(1, [
+    { day: '周一', text: '梳理PyTorch→ONNX导出规范（固定输入尺寸、BN融合、去除冗余算子），记录关键步骤' },
+    { day: '周二', text: '验证ONNX导出效果，排查导出异常，优化导出参数，完成导出脚本' },
+    { day: '周三', text: '学习海思RuyiStudio使用，制作量化校准集（200-500张真实业务图）' },
+    { day: '周四', text: '使用海思工具进行INT8量化校准（配置KL散度校准参数），生成量化模型' },
+    { day: '周五', text: '学习海思NNRT推理runtime，编写推理调用代码（前处理+推理）' },
+    { day: '周六', text: '完成NMS后处理代码，打通YOLOv5海思全链路（PyTorch→ONNX→量化→推理）' },
+    { day: '周日', text: '复盘本周任务，整理《海思YOLOv5部署SOP文档》，完成本周打卡总结' }
+  ]);
+  setWeek(2, [
+    { day: '周一', text: '对比量化前后mAP指标，定位量化异常层（重点检测头、小目标层）' },
+    { day: '周二', text: '学习量化误差原理，分析掉点原因（校准集、量化粒度问题）' },
+    { day: '周三', text: '优化校准集（补充小目标样本），重新进行量化校准' },
+    { day: '周四', text: '学习海思量化层豁免技巧，对异常层进行豁免处理' },
+    { day: '周五', text: '验证优化效果，确保量化精度损失≤2%，记录优化方法' },
+    { day: '周六', text: '整理BadCase案例，分析量化鲁棒性问题，输出解决方案' },
+    { day: '周日', text: '复盘本周，编写《海思量化精度掉点排查手册》，完成打卡总结' }
+  ]);
+  setWeek(3, [
+    { day: '周一', text: '准备音频分类/唤醒词模型（PyTorch版本），梳理音频预处理流程' },
+    { day: '周二', text: '学习音频MFCC特征提取原理，完成音频预处理代码' },
+    { day: '周三', text: '将音频模型导出为ONNX，优化模型结构（去除冗余算子）' },
+    { day: '周四', text: '使用海思工具对音频模型进行量化，排查量化兼容问题' },
+    { day: '周五', text: '编写海思NNRT音频模型推理代码，打通全链路' },
+    { day: '周六', text: '实现海思视觉（YOLOv5）+音频双模型部署，测试并发效果' },
+    { day: '周日', text: '复盘本周，整理双模型部署Demo，完成打卡总结' }
+  ]);
+  setWeek(4, [
+    { day: '周一', text: '优化YOLOv5海思部署帧率，确保帧率≥30fps' },
+    { day: '周二', text: '验证音频模型推理精度，优化推理延迟' },
+    { day: '周三', text: '完善《海思YOLOv5部署SOP》，补充细节和避坑点' },
+    { day: '周四', text: '完善《海思量化精度掉点排查手册》，整理常见问题' },
+    { day: '周五', text: '录制YOLOv5+音频模型部署演示视频（简单演示即可）' },
+    { day: '周六', text: '进行阶段验收，确认所有任务完成，整理阶段成果' },
+    { day: '周日', text: '复盘阶段1，规划阶段2学习重点，完成阶段总结打卡' }
+  ]);
+
+  // —— 阶段2 ——
+  setWeek(5, [
+    { day: '周一', text: '梳理海思NPU不支持算子列表，重点标注YOLO系列常见不支持OP' },
+    { day: '周二', text: '学习算子替换方法，将不支持OP替换为海思兼容OP（如Dynamic Shape替换为固定Shape）' },
+    { day: '周三', text: '实操替换YOLOv5中的不支持OP，重新导出ONNX并验证' },
+    { day: '周四', text: '学习自定义OP适配方法，尝试编写简单自定义OP（针对1个不支持OP）' },
+    { day: '周五', text: '验证自定义OP适配效果，确保模型正常量化、推理' },
+    { day: '周六', text: '整理算子替换案例，记录不同OP的替换技巧' },
+    { day: '周日', text: '复盘本周，编写《海思NPU算子适配避坑指南》，完成打卡总结' }
+  ]);
+  setWeek(6, [
+    { day: '周一', text: '学习模型图优化技巧（算子融合、冗余节点裁剪、布局优化）' },
+    { day: '周二', text: '实操YOLOv5模型图优化，对比优化前后推理速度' },
+    { day: '周三', text: '学习海思NPU内存管理原理，掌握内存复用技巧' },
+    { day: '周四', text: '优化推理代码，实现内存复用，降低内存占用' },
+    { day: '周五', text: '学习BN融合、Conv+BN融合技巧，优化模型推理效率' },
+    { day: '周六', text: '验证图优化+内存优化效果，记录性能提升数据' },
+    { day: '周日', text: '复盘本周，整理图优化与内存优化笔记，完成打卡总结' }
+  ]);
+  setWeek(7, [
+    { day: '周一', text: '梳理多模型并发推理需求（YOLOv5+人脸检测+音频模型）' },
+    { day: '周二', text: '学习海思NPU多模型并发调度原理，了解CPU/NPU协同机制' },
+    { day: '周三', text: '编写多模型并发推理代码，实现模型依次推理调度' },
+    { day: '周四', text: '优化并发逻辑，实现异步推理，提升并发帧率' },
+    { day: '周五', text: '测试并发推理效果，确保多模型同时运行帧率≥30fps' },
+    { day: '周六', text: '排查并发过程中的内存泄漏、推理冲突问题' },
+    { day: '周日', text: '复盘本周，整理多模型并发部署Demo，完成打卡总结' }
+  ]);
+  setWeek(8, [
+    { day: '周一', text: '学习海思NNRT C接口文档，熟悉核心API调用方法' },
+    { day: '周二', text: '用C语言编写图像预处理代码（图像解码、归一化、resize）' },
+    { day: '周三', text: '用C语言调用海思NNRT接口，加载量化模型（.wk）' },
+    { day: '周四', text: '完成C语言推理代码（前处理+推理+后处理NMS）' },
+    { day: '周五', text: '对比C语言与Python推理的帧率差异，优化C语言代码' },
+    { day: '周六', text: '整合C语言推理代码，生成可执行文件，测试运行效果' },
+    { day: '周日', text: '复盘阶段2，整理C/C++推理开发笔记，完成阶段总结打卡' }
+  ]);
+
+  // —— 阶段3 ——
+  setWeek(9, [
+    { day: '周一', text: '搭建N卡大模型推理环境（安装vLLM、Transformers、torch）' },
+    { day: '周二', text: '下载Qwen-1.8B小参数量大模型，熟悉模型加载方法' },
+    { day: '周三', text: '用vLLM部署Qwen-1.8B，测试推理速度（批量推理、单条推理）' },
+    { day: '周四', text: '部署3B级轻量大模型（如MobileLLM），对比不同模型推理效率' },
+    { day: '周五', text: '学习vLLM核心优化原理（KV缓存、批处理），记录关键知识点' },
+    { day: '周六', text: '优化vLLM推理参数，提升推理帧率，降低延迟' },
+    { day: '周日', text: '复盘本周，整理N卡大模型推理笔记，完成打卡总结' }
+  ]);
+  setWeek(10, [
+    { day: '周一', text: '学习大模型量化原理（INT4/INT8/AWQ/GPTQ），对比与海思量化的异同' },
+    { day: '周二', text: '安装AutoGPTQ、AWQ量化工具，熟悉量化流程' },
+    { day: '周三', text: '对Qwen-1.8B进行INT4量化，验证量化精度与推理速度' },
+    { day: '周四', text: '对3B大模型进行AWQ量化，对比不同量化方式的效果' },
+    { day: '周五', text: '用vLLM加载量化后的大模型，测试推理性能提升' },
+    { day: '周六', text: '整理大模型量化对比报告（精度、速度、内存占用）' },
+    { day: '周日', text: '复盘本周，总结大模型量化技巧，完成打卡总结' }
+  ]);
+  setWeek(11, [
+    { day: '周一', text: '学习端侧大模型压缩技巧（剪枝、量化、知识蒸馏）' },
+    { day: '周二', text: '对Qwen-1.8B进行剪枝+量化，压缩模型体积' },
+    { day: '周三', text: '尝试将压缩后的大模型导出为ONNX，适配海思NPU推理框架' },
+    { day: '周四', text: '排查大模型ONNX与海思NPU的兼容问题，替换不支持OP' },
+    { day: '周五', text: '对适配后的大模型进行海思量化，测试推理可行性' },
+    { day: '周六', text: '优化大模型端侧推理速度，降低延迟，确保适配海思NPU' },
+    { day: '周日', text: '复盘本周，整理大模型端侧适配方案，完成打卡总结' }
+  ]);
+  setWeek(12, [
+    { day: '周一', text: '学习LangChain基础，熟悉工具调用（FunctionCall）原理' },
+    { day: '周二', text: '安装LangChain，编写简单工具调用Demo（调用本地函数）' },
+    { day: '周三', text: '将海思YOLOv5推理函数封装为可调用工具，定义工具参数' },
+    { day: '周四', text: '用LangChain搭建简单Agent，实现大模型调用海思YOLO工具' },
+    { day: '周五', text: '测试工具调用效果，确保大模型能正确触发海思推理并获取结果' },
+    { day: '周六', text: '优化工具调用逻辑，处理异常情况（推理失败、参数错误）' },
+    { day: '周日', text: '复盘阶段3，整理Agent工具调用Demo，完成阶段总结打卡' }
+  ]);
+
+  // —— 阶段4：13–20周 ——
+  setWeek(13, [
+    { day: '周一', text: '明确车载项目需求（道路目标检测），选择YOLOv8模型' },
+    { day: '周二', text: '准备车载数据集（道路目标、交通标识），预处理数据' },
+    { day: '周三', text: '训练YOLOv8车载目标检测模型，验证模型精度' },
+    { day: '周四', text: '将YOLOv8模型导出为ONNX，进行图优化' },
+    { day: '周五', text: '海思量化YOLOv8模型，排查量化掉点问题' },
+    { day: '周六', text: '编写海思NPU推理代码，适配车载场景（低延迟）' },
+    { day: '周日', text: '复盘本周，整理项目进度，完成打卡总结' }
+  ]);
+  setWeek(14, [
+    { day: '周一', text: '优化车载模型推理帧率，确保车载场景实时性（≥30fps）' },
+    { day: '周二', text: '适配车载噪声场景，优化模型鲁棒性（添加噪声样本测试）' },
+    { day: '周三', text: '完善推理后处理，适配车载目标检测需求（目标分类、置信度筛选）' },
+    { day: '周四', text: '整合推理代码，封装为车载端侧AI接口' },
+    { day: '周五', text: '测试接口稳定性，排查异常情况' },
+    { day: '周六', text: '录制车载项目演示视频（模拟车载场景推理）' },
+    { day: '周日', text: '复盘本周，优化项目细节，完成打卡总结' }
+  ]);
+  setWeek(15, [
+    { day: '周一', text: '学习车载端侧多任务调度，添加人脸检测辅助功能' },
+    { day: '周二', text: '实现YOLOv8+人脸检测多模型并发推理' },
+    { day: '周三', text: '优化多模型并发性能，确保车载场景流畅运行' },
+    { day: '周四', text: '完善项目文档，梳理部署流程、参数配置' },
+    { day: '周五', text: '测试项目全流程，排查潜在问题' },
+    { day: '周六', text: '优化项目代码，整理注释，确保可复用' },
+    { day: '周日', text: '复盘本周，推进项目收尾，完成打卡总结' }
+  ]);
+  setWeek(16, [
+    { day: '周一', text: '项目验收，验证所有功能（目标检测、帧率、鲁棒性）' },
+    { day: '周二', text: '完善项目演示视频，整理项目成果' },
+    { day: '周三', text: '编写项目说明文档，标注核心难点与解决方案' },
+    { day: '周四–周日', text: '复盘项目，整理项目源码、文档、演示视频，完成项目总结打卡' }
+  ]);
+  setWeek(17, [
+    { day: '周一', text: '明确机器人项目需求（障碍物检测），选择合适模型' },
+    { day: '周二', text: '准备机器人障碍物数据集，预处理数据（标注障碍物类别）' },
+    { day: '周三', text: '训练障碍物检测模型，验证模型精度' },
+    { day: '周四', text: '模型导出ONNX，进行图优化，适配海思NPU' },
+    { day: '周五', text: '海思量化模型，优化精度与速度' },
+    { day: '周六', text: '编写海思NPU推理代码，实现障碍物检测实时推理' },
+    { day: '周日', text: '复盘本周，整理项目进度，完成打卡总结' }
+  ]);
+  setWeek(18, [
+    { day: '周一', text: '优化推理帧率，确保机器人实时响应（≥30fps）' },
+    { day: '周二', text: '添加障碍物距离估算功能，完善推理后处理' },
+    { day: '周三', text: '实现多模型并发（障碍物检测+目标跟踪）' },
+    { day: '周四', text: '测试机器人场景适配性，排查复杂环境下的推理问题' },
+    { day: '周五', text: '完善项目文档与源码注释' },
+    { day: '周六', text: '录制项目演示视频，展示实时检测效果' },
+    { day: '周日', text: '复盘项目，整理项目成果，完成打卡总结' }
+  ]);
+  setWeek(19, [
+    { day: '周一', text: '明确端云协同需求（海思端感知+N卡大模型决策）' },
+    { day: '周二', text: '搭建端云数据交互通道（HTTP接口）' },
+    { day: '周三', text: '优化海思端推理代码，实现推理结果上传云端' },
+    { day: '周四', text: '搭建N卡大模型决策服务（vLLM部署Qwen-1.8B）' },
+    { day: '周五', text: '实现云端大模型接收端侧数据，进行决策推理' },
+    { day: '周六', text: '打通端云协同全链路（海思感知→上传→云端决策→返回结果）' },
+    { day: '周日', text: '复盘本周，排查端云交互延迟问题，完成打卡总结' }
+  ]);
+  setWeek(20, [
+    { day: '周一', text: '优化端云数据传输效率，降低交互延迟' },
+    { day: '周二', text: '添加异常处理（断网、推理失败），提升系统稳定性' },
+    { day: '周三', text: '测试端云协同系统性能，确保多并发场景流畅运行' },
+    { day: '周四', text: '完善系统文档，梳理部署流程、接口说明' },
+    { day: '周五', text: '录制系统演示视频，展示端云协同效果' },
+    { day: '周六–周日', text: '复盘阶段4，整理3个项目成果，完成阶段总结打卡' }
+  ]);
+
+  // —— 阶段5 ——
+  setWeek(21, [
+    { day: '周一', text: '梳理个人技能（海思NPU、量化、部署、大模型、项目），明确核心竞争力' },
+    { day: '周二', text: '撰写简历初稿，突出海思专家、端云协同、项目实战经验' },
+    { day: '周三', text: '优化简历细节，量化成果（如“将帧率提升30%”“精度损失控制在2%内”）' },
+    { day: '周四', text: '整理作品集（3个项目：车载、机器人、端云协同），完善项目文档' },
+    { day: '周五', text: '优化作品集展示形式（整理源码、演示视频、说明文档）' },
+    { day: '周六', text: '修改简历排版，适配端侧/AI岗位招聘偏好' },
+    { day: '周日', text: '复盘本周，完善简历与作品集，完成打卡总结' }
+  ]);
+  setWeek(22, [
+    { day: '周一', text: '梳理端侧部署岗高频面试题（海思量化、算子适配）' },
+    { day: '周二', text: '刷题（海思相关）：量化掉点排查、算子替换、多模型并发' },
+    { day: '周三', text: '刷题（大模型相关）：轻量化、量化、推理加速、端云协同' },
+    { day: '周四', text: '刷题（算法基础）：链表、二叉树、深度学习基础（不刷偏题）' },
+    { day: '周五', text: '刷题（项目相关）：车载/机器人项目难点、解决方案' },
+    { day: '周六', text: '整理错题本，记录高频考点与答题思路' },
+    { day: '周日', text: '复盘本周，背诵高频题答题思路，完成打卡总结' }
+  ]);
+  setWeek(23, [
+    { day: '周一', text: '准备项目答辩话术（每个项目的背景、难点、解决方案、成果）' },
+    { day: '周二', text: '模拟车载项目答辩，练习表达逻辑，梳理核心亮点' },
+    { day: '周三', text: '模拟机器人项目答辩，重点讲解端侧部署优化技巧' },
+    { day: '周四', text: '模拟端云协同项目答辩，突出端云协同设计思路' },
+    { day: '周五', text: '模拟技术面试（一对一问答，涵盖技能、项目、刷题内容）' },
+    { day: '周六', text: '排查面试中的薄弱点，补充相关知识' },
+    { day: '周日', text: '复盘本周，优化答辩话术与面试技巧，完成打卡总结' }
+  ]);
+  setWeek(24, [
+    { day: '周一', text: '整理目标公司清单（端侧部署、车载、机器人、大模型应用）' },
+    { day: '周二', text: '筛选适配岗位，修改简历适配不同岗位需求' },
+    { day: '周三', text: '投递10-15家目标公司（海康、宇视、鼎桥、中航无人机等）' },
+    { day: '周四', text: '跟进投递进度，准备HR面试、技术二面' },
+    { day: '周五', text: '复盘投递情况，优化投递策略，补充投递岗位' },
+    { day: '周六', text: '整理面试邀约，规划面试时间，准备面试复盘' },
+    { day: '周日', text: '复盘6个月学习计划，总结成长，等待Offer，完成整体打卡总结' }
+  ]);
+
+  /** 生成稳定内置任务 id */
+  function builtinTaskId(week, slot) {
+    return 'b-' + week + '-' + slot;
+  }
+
+  function getPhaseIndexForWeek(week) {
+    for (var i = 0; i < PHASES.length; i++) {
+      if (PHASES[i].weeks.indexOf(week) !== -1) return i;
+    }
+    return 0;
+  }
+
+  function defaultState() {
+    return {
+      version: 3,
+      currentWeek: 1,
+      completions: {},
+      deletedBuiltin: {},
+      editedBuiltin: {},
+      taskNotes: {},
+      customTasks: [],
+      customCategories: [],
+      expandedPhases: [0, 1, 2, 3, 4]
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      var s = JSON.parse(raw);
+      var d = defaultState();
+      if (typeof s.currentWeek === 'number') d.currentWeek = Math.min(24, Math.max(1, s.currentWeek));
+      if (s.completions && typeof s.completions === 'object') d.completions = s.completions;
+      if (s.deletedBuiltin && typeof s.deletedBuiltin === 'object') d.deletedBuiltin = s.deletedBuiltin;
+      if (s.editedBuiltin && typeof s.editedBuiltin === 'object') d.editedBuiltin = s.editedBuiltin;
+      if (Array.isArray(s.customTasks)) d.customTasks = s.customTasks;
+      if (Array.isArray(s.customCategories)) d.customCategories = s.customCategories;
+      if (Array.isArray(s.expandedPhases)) d.expandedPhases = s.expandedPhases;
+      if (s.taskNotes && typeof s.taskNotes === 'object') d.taskNotes = s.taskNotes;
+      return d;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      alert('本地存储写入失败，请检查浏览器存储空间或隐私模式。');
+    }
+  }
+
+  var state = loadState();
+  var editingTaskId = null;
+  var noteSaveTimers = {};
+
+  function persistTaskNote(taskId, raw) {
+    var v = raw == null ? '' : String(raw);
+    if (!v.trim()) {
+      delete state.taskNotes[taskId];
+    } else {
+      state.taskNotes[taskId] = v;
+    }
+    saveState();
+  }
+
+  function scheduleTaskNoteSave(taskId, value) {
+    if (noteSaveTimers[taskId]) clearTimeout(noteSaveTimers[taskId]);
+    noteSaveTimers[taskId] = setTimeout(function () {
+      delete noteSaveTimers[taskId];
+      persistTaskNote(taskId, value);
+    }, 450);
+  }
+
+  function flushTaskNoteSave(taskId, value) {
+    if (noteSaveTimers[taskId]) {
+      clearTimeout(noteSaveTimers[taskId]);
+      delete noteSaveTimers[taskId];
+    }
+    persistTaskNote(taskId, value);
+  }
+
+  function formatTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    var h = String(d.getHours()).padStart(2, '0');
+    var min = String(d.getMinutes()).padStart(2, '0');
+    return y + '-' + m + '-' + day + ' ' + h + ':' + min;
+  }
+
+  /** 合并后的任务列表（单周） */
+  function getTasksForWeek(week) {
+    var rows = BUILTIN_WEEKS[week] || [];
+    var list = [];
+    var i;
+    for (i = 0; i < rows.length; i++) {
+      var bid = builtinTaskId(week, i);
+      if (state.deletedBuiltin[bid]) continue;
+      var text = state.editedBuiltin[bid] != null ? state.editedBuiltin[bid] : rows[i].text;
+      list.push({
+        id: bid,
+        week: week,
+        dayLabel: rows[i].day,
+        text: text,
+        builtin: true,
+        slot: i,
+        categoryId: null
+      });
+    }
+    for (i = 0; i < state.customTasks.length; i++) {
+      var t = state.customTasks[i];
+      if (t.week !== week) continue;
+      list.push({
+        id: t.id,
+        week: t.week,
+        dayLabel: t.dayLabel,
+        text: t.text,
+        builtin: false,
+        slot: -1,
+        categoryId: t.categoryId || null
+      });
+    }
+    return list;
+  }
+
+  /** 全计划任务 id 与计数（用于整体统计） */
+  function getAllTaskDescriptors() {
+    var out = [];
+    var w, rows, i, bid;
+    for (w = 1; w <= 24; w++) {
+      rows = BUILTIN_WEEKS[w] || [];
+      for (i = 0; i < rows.length; i++) {
+        bid = builtinTaskId(w, i);
+        if (state.deletedBuiltin[bid]) continue;
+        out.push({ id: bid, week: w, phase: getPhaseIndexForWeek(w) });
+      }
+    }
+    for (i = 0; i < state.customTasks.length; i++) {
+      var t = state.customTasks[i];
+      out.push({ id: t.id, week: t.week, phase: getPhaseIndexForWeek(t.week) });
+    }
+    return out;
+  }
+
+  function isDone(id) {
+    var c = state.completions[id];
+    return c && c.at;
+  }
+
+  function pct(done, total) {
+    if (!total) return 0;
+    return Math.round((done / total) * 1000) / 10;
+  }
+
+  function computeStats() {
+    var cw = state.currentWeek;
+    var phaseIdx = getPhaseIndexForWeek(cw);
+    var phaseWeeks = PHASES[phaseIdx].weeks;
+
+    var weekTasks = getTasksForWeek(cw);
+    var weekDone = 0;
+    var j;
+    for (j = 0; j < weekTasks.length; j++) {
+      if (isDone(weekTasks[j].id)) weekDone++;
+    }
+
+    var phaseTotal = 0;
+    var phaseDone = 0;
+    var k;
+    for (k = 0; k < phaseWeeks.length; k++) {
+      var tw = phaseWeeks[k];
+      var tl = getTasksForWeek(tw);
+      phaseTotal += tl.length;
+      for (j = 0; j < tl.length; j++) {
+        if (isDone(tl[j].id)) phaseDone++;
+      }
+    }
+
+    var all = getAllTaskDescriptors();
+    var allDone = 0;
+    for (j = 0; j < all.length; j++) {
+      if (isDone(all[j].id)) allDone++;
+    }
+
+    return {
+      week: { done: weekDone, total: weekTasks.length, p: pct(weekDone, weekTasks.length) },
+      phase: { done: phaseDone, total: phaseTotal, p: pct(phaseDone, phaseTotal) },
+      all: { done: allDone, total: all.length, p: pct(allDone, all.length) }
+    };
+  }
+
+  function toggleComplete(taskId) {
+    if (isDone(taskId)) {
+      delete state.completions[taskId];
+    } else {
+      state.completions[taskId] = { at: new Date().toISOString() };
+    }
+    saveState();
+    renderAll();
+  }
+
+  function setBatchComplete(ids, done) {
+    var i;
+    if (done) {
+      var now = new Date().toISOString();
+      for (i = 0; i < ids.length; i++) {
+        state.completions[ids[i]] = { at: now };
+      }
+    } else {
+      for (i = 0; i < ids.length; i++) {
+        delete state.completions[ids[i]];
+      }
+    }
+    saveState();
+    renderAll();
+  }
+
+  function deleteTaskById(id) {
+    if (id.indexOf('b-') === 0) {
+      state.deletedBuiltin[id] = true;
+      delete state.completions[id];
+      delete state.editedBuiltin[id];
+    } else {
+      state.customTasks = state.customTasks.filter(function (t) { return t.id !== id; });
+      delete state.completions[id];
+    }
+    delete state.taskNotes[id];
+    saveState();
+    renderAll();
+  }
+
+  function renderWeekStrip() {
+    var el = document.getElementById('weekStrip');
+    el.innerHTML = '';
+    var w;
+    for (w = 1; w <= 24; w++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'week-tab' + (w === state.currentWeek ? ' active' : '');
+      btn.textContent = String(w);
+      btn.setAttribute('data-week', String(w));
+      btn.addEventListener('click', function () {
+        var ww = parseInt(this.getAttribute('data-week'), 10);
+        state.currentWeek = ww;
+        saveState();
+        renderAll();
+      });
+      el.appendChild(btn);
+    }
+  }
+
+  function isPhaseExpanded(pi) {
+    return state.expandedPhases.indexOf(pi) !== -1;
+  }
+
+  function togglePhase(pi) {
+    var idx = state.expandedPhases.indexOf(pi);
+    if (idx === -1) state.expandedPhases.push(pi);
+    else state.expandedPhases.splice(idx, 1);
+    saveState();
+    renderSidebar();
+  }
+
+  function renderSidebar() {
+    var sidebar = document.getElementById('sidebar');
+    var cw = state.currentWeek;
+    var activePhase = getPhaseIndexForWeek(cw);
+    var html = '';
+    var i, j, p, w, collapsed, activeCls;
+
+    for (i = 0; i < PHASES.length; i++) {
+      p = PHASES[i];
+      collapsed = !isPhaseExpanded(i);
+      activeCls = i === activePhase ? ' active' : '';
+      html += '<div class="phase-item' + (collapsed ? ' collapsed' : '') + '" data-phase="' + i + '">';
+      html += '<div class="phase-head' + activeCls + '" data-toggle="' + i + '">';
+      html += '<span>' + escapeHtml(p.name) + '</span><span class="chev">▼</span></div>';
+      html += '<div class="phase-weeks">';
+      for (j = 0; j < p.weeks.length; j++) {
+        w = p.weeks[j];
+        html += '<button type="button" class="week-pill' + (w === cw ? ' current' : '') + '" data-week="' + w + '">第 ' + w + ' 周</button>';
+      }
+      html += '</div></div>';
+    }
+
+    html += '<div class="custom-cat-block">';
+    html += '<div class="section-title">自定义分类</div>';
+    if (state.customCategories.length === 0) {
+      html += '<p style="font-size:12px;color:var(--muted);padding:0.25rem 0">暂无，可用「＋自定义分类」添加</p>';
+    } else {
+      html += '<div class="custom-cat-list">';
+      for (i = 0; i < state.customCategories.length; i++) {
+        var c = state.customCategories[i];
+        html += '<div class="custom-cat-row"><span>' + escapeHtml(c.name) + '</span>';
+        html += '<button type="button" class="btn small danger btn-del-cat" data-cat-id="' + escapeAttr(c.id) + '">删</button></div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+
+    sidebar.innerHTML = html;
+
+    sidebar.querySelectorAll('.phase-head[data-toggle]').forEach(function (head) {
+      head.addEventListener('click', function (e) {
+        var pi = parseInt(head.getAttribute('data-toggle'), 10);
+        togglePhase(pi);
+      });
+    });
+
+    sidebar.querySelectorAll('.week-pill[data-week]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.currentWeek = parseInt(btn.getAttribute('data-week'), 10);
+        saveState();
+        renderAll();
+      });
+    });
+
+    sidebar.querySelectorAll('.btn-del-cat').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var cid = btn.getAttribute('data-cat-id');
+        if (!confirm('确定删除该分类？关联的自定义任务将保留但分类标记会清除。')) return;
+        state.customCategories = state.customCategories.filter(function (c) { return c.id !== cid; });
+        state.customTasks.forEach(function (t) {
+          if (t.categoryId === cid) t.categoryId = null;
+        });
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function escapeHtml(s) {
+    if (s == null) return '';
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escapeAttr(s) {
+    return escapeHtml(s).replace(/'/g, '&#39;');
+  }
+
+  function renderStats() {
+    var st = computeStats();
+    document.getElementById('statWeekPct').textContent = st.week.p + '%';
+    document.getElementById('statWeekBar').style.width = st.week.p + '%';
+    document.getElementById('statPhasePct').textContent = st.phase.p + '%';
+    document.getElementById('statPhaseBar').style.width = st.phase.p + '%';
+    document.getElementById('statAllPct').textContent = st.all.p + '%';
+    document.getElementById('statAllBar').style.width = st.all.p + '%';
+  }
+
+  function catNameById(cid) {
+    if (!cid) return '';
+    var c = state.customCategories.find(function (x) { return x.id === cid; });
+    return c ? c.name : '';
+  }
+
+  function renderTaskList() {
+    var week = state.currentWeek;
+    document.getElementById('weekTitle').textContent = '第 ' + week + ' 周 · 每日任务';
+    var tasks = getTasksForWeek(week);
+    var container = document.getElementById('taskList');
+    var batchMaster = document.getElementById('batchSelectAll');
+    batchMaster.checked = false;
+
+    if (tasks.length === 0) {
+      container.innerHTML = '<p class="empty-hint">本周暂无任务（可能已全部删除）。可通过「自定义任务」补充。</p>';
+      return;
+    }
+
+    var frag = document.createDocumentFragment();
+    var i, t, row, done, timeStr, catNote;
+
+    for (i = 0; i < tasks.length; i++) {
+      t = tasks[i];
+      done = isDone(t.id);
+      timeStr = done ? formatTime(state.completions[t.id].at) : '';
+      catNote = t.categoryId ? ' · ' + catNameById(t.categoryId) : '';
+
+      row = document.createElement('div');
+      row.className = 'task-item' + (done ? ' done' : '');
+      row.setAttribute('data-task-id', t.id);
+
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.className = 'task-check';
+      cb.checked = done;
+      cb.setAttribute('aria-label', '打卡');
+      cb.addEventListener('change', function (id) {
+        return function () {
+          toggleComplete(id);
+        };
+      }(t.id));
+
+      var bcb = document.createElement('input');
+      bcb.type = 'checkbox';
+      bcb.className = 'batch-check';
+      bcb.title = '批量打卡/取消/删除时选中';
+      bcb.setAttribute('aria-label', '批量选中');
+      bcb.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+
+      var mid = document.createElement('div');
+      mid.className = 'task-body-wrap';
+      var meta = document.createElement('div');
+      meta.className = 'task-meta';
+      meta.textContent = t.dayLabel + ' · 第' + week + '周' + catNote;
+      var body = document.createElement('div');
+      body.className = 'task-body';
+      body.textContent = t.text;
+      mid.appendChild(meta);
+      mid.appendChild(body);
+
+      var noteArea = document.createElement('div');
+      noteArea.className = 'task-note-area';
+      var noteLabel = document.createElement('label');
+      noteLabel.setAttribute('for', 'note-' + t.id.replace(/[^a-zA-Z0-9_-]/g, '_'));
+      noteLabel.textContent = '笔记 / 描述';
+      var noteTa = document.createElement('textarea');
+      noteTa.className = 'task-note-input';
+      noteTa.id = 'note-' + t.id.replace(/[^a-zA-Z0-9_-]/g, '_');
+      noteTa.placeholder = '学习笔记、链接、命令、心得、补充说明…（自动保存）';
+      noteTa.value = state.taskNotes[t.id] || '';
+      noteTa.addEventListener('input', function (tid) {
+        return function () {
+          scheduleTaskNoteSave(tid, noteTa.value);
+        };
+      }(t.id));
+      noteTa.addEventListener('blur', function (tid) {
+        return function () {
+          flushTaskNoteSave(tid, noteTa.value);
+        };
+      }(t.id));
+      noteTa.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+      noteArea.appendChild(noteLabel);
+      noteArea.appendChild(noteTa);
+
+      var right = document.createElement('div');
+      right.className = 'task-right';
+      right.textContent = done ? timeStr + ' 已打卡' : '未打卡';
+
+      var actions = document.createElement('div');
+      actions.className = 'task-actions';
+      var btnEdit = document.createElement('button');
+      btnEdit.type = 'button';
+      btnEdit.className = 'btn small';
+      btnEdit.textContent = '编辑';
+      btnEdit.addEventListener('click', function (task) {
+        return function (e) {
+          e.stopPropagation();
+          openTaskModal(task);
+        };
+      }(t));
+      var btnDel = document.createElement('button');
+      btnDel.type = 'button';
+      btnDel.className = 'btn small danger';
+      btnDel.textContent = '删除';
+      btnDel.addEventListener('click', function (id) {
+        return function (e) {
+          e.stopPropagation();
+          if (!confirm('确定删除该任务？')) return;
+          deleteTaskById(id);
+        };
+      }(t.id));
+      actions.appendChild(btnEdit);
+      actions.appendChild(btnDel);
+
+      row.appendChild(cb);
+      row.appendChild(bcb);
+      row.appendChild(mid);
+      row.appendChild(right);
+      row.appendChild(actions);
+      row.appendChild(noteArea);
+      frag.appendChild(row);
+    }
+    container.innerHTML = '';
+    container.appendChild(frag);
+  }
+
+  function renderAll() {
+    renderWeekStrip();
+    renderSidebar();
+    renderStats();
+    renderTaskList();
+    fillPhaseSelect();
+    fillCategorySelects();
+  }
+
+  function fillPhaseSelect() {
+    var sel = document.getElementById('fPhase');
+    sel.innerHTML = '';
+    var i;
+    for (i = 0; i < PHASES.length; i++) {
+      var o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = PHASES[i].name;
+      sel.appendChild(o);
+    }
+  }
+
+  function fillDaySelect() {
+    var sel = document.getElementById('fDay');
+    sel.innerHTML = '';
+    var i;
+    for (i = 0; i < WEEKDAYS.length; i++) {
+      var o = document.createElement('option');
+      o.value = WEEKDAYS[i];
+      o.textContent = WEEKDAYS[i];
+      sel.appendChild(o);
+    }
+    var o2 = document.createElement('option');
+    o2.value = '周四–周日';
+    o2.textContent = '周四–周日（跨日）';
+    sel.appendChild(o2);
+    var o3 = document.createElement('option');
+    o3.value = '周六–周日';
+    o3.textContent = '周六–周日（跨日）';
+    sel.appendChild(o3);
+    var o4 = document.createElement('option');
+    o4.value = '自定义标签';
+    o4.textContent = '自定义星期标签…';
+    sel.appendChild(o4);
+  }
+
+  function fillCategorySelects() {
+    var sel = document.getElementById('fCat');
+    var first = sel.querySelector && sel.querySelector('option[value=""]');
+    sel.innerHTML = '';
+    var o0 = document.createElement('option');
+    o0.value = '';
+    o0.textContent = '（无）';
+    sel.appendChild(o0);
+    var i;
+    for (i = 0; i < state.customCategories.length; i++) {
+      var c = state.customCategories[i];
+      var o = document.createElement('option');
+      o.value = c.id;
+      o.textContent = c.name;
+      sel.appendChild(o);
+    }
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function parseBuiltinId(id) {
+    var m = /^b-(\d+)-(\d+)$/.exec(id);
+    if (!m) return null;
+    return { week: parseInt(m[1], 10), slot: parseInt(m[2], 10) };
+  }
+
+  function openTaskModal(task) {
+    editingTaskId = task ? task.id : null;
+    var isBuiltinEdit = !!(task && task.builtin);
+    document.getElementById('modalTaskTitle').textContent = task ? (isBuiltinEdit ? '编辑内置任务（仅改文案）' : '编辑自定义任务') : '添加自定义任务';
+    fillDaySelect();
+    var week = state.currentWeek;
+    if (task && !task.builtin) week = task.week;
+    if (isBuiltinEdit) {
+      var pb = parseBuiltinId(task.id);
+      if (pb) week = pb.week;
+    }
+    var phaseIdx = getPhaseIndexForWeek(week);
+    document.getElementById('fPhase').value = String(phaseIdx);
+    document.getElementById('fWeek').value = String(week);
+    document.getElementById('fContent').value = task ? task.text : '';
+    document.getElementById('fDay').value = task ? task.dayLabel : '周一';
+    document.getElementById('fCat').value = task && task.categoryId ? task.categoryId : '';
+
+    if (isBuiltinEdit) {
+      document.getElementById('fCat').value = '';
+    }
+
+    ['fPhase', 'fWeek', 'fDay', 'fCat'].forEach(function (fid) {
+      document.getElementById(fid).disabled = isBuiltinEdit;
+    });
+
+    var fDay = document.getElementById('fDay');
+    var customDayRow = document.getElementById('fCustomDayRow');
+    if (!customDayRow) {
+      customDayRow = document.createElement('div');
+      customDayRow.id = 'fCustomDayRow';
+      customDayRow.className = 'field';
+      customDayRow.style.display = 'none';
+      customDayRow.innerHTML = '<label>自定义星期标签</label><input type="text" id="fCustomDay" placeholder="例如：补卡日" />';
+      fDay.parentElement.parentElement.insertBefore(customDayRow, fDay.parentElement.nextSibling);
+    }
+    document.getElementById('fCustomDayRow').style.display = 'none';
+    if (task && WEEKDAYS.indexOf(task.dayLabel) === -1 && task.dayLabel !== '周四–周日' && task.dayLabel !== '周六–周日') {
+      fDay.value = '自定义标签';
+      document.getElementById('fCustomDayRow').style.display = 'block';
+      document.getElementById('fCustomDay').value = task.dayLabel;
+    }
+
+    fDay.onchange = function () {
+      var show = fDay.value === '自定义标签';
+      document.getElementById('fCustomDayRow').style.display = show ? 'block' : 'none';
+    };
+
+    openModal('modalTask');
+  }
+
+  function resetTaskModalFieldsEnabled() {
+    ['fPhase', 'fWeek', 'fDay', 'fCat'].forEach(function (fid) {
+      document.getElementById(fid).disabled = false;
+    });
+  }
+
+  function saveTaskModal() {
+    var phaseIdx = parseInt(document.getElementById('fPhase').value, 10);
+    var week = parseInt(document.getElementById('fWeek').value, 10);
+    var content = document.getElementById('fContent').value.trim();
+    var daySel = document.getElementById('fDay').value;
+    var dayLabel = daySel;
+    if (daySel === '自定义标签') {
+      dayLabel = (document.getElementById('fCustomDay') && document.getElementById('fCustomDay').value.trim()) || '自定义';
+    }
+    var catVal = document.getElementById('fCat').value || null;
+
+    if (!content) {
+      alert('请填写任务内容');
+      return;
+    }
+    if (week < 1 || week > 24) {
+      alert('周数须在 1–24');
+      return;
+    }
+    var pWeeks = PHASES[phaseIdx].weeks;
+    if (pWeeks.indexOf(week) === -1) {
+      if (!confirm('所选周数不在该阶段范围内，仍要保存吗？')) return;
+    }
+
+    if (editingTaskId && editingTaskId.indexOf('b-') === 0) {
+      state.editedBuiltin[editingTaskId] = content;
+      saveState();
+      closeModal('modalTask');
+      resetTaskModalFieldsEnabled();
+      editingTaskId = null;
+      renderAll();
+      return;
+    }
+
+    if (editingTaskId) {
+      var ct = state.customTasks.find(function (x) { return x.id === editingTaskId; });
+      if (ct) {
+        ct.week = week;
+        ct.dayLabel = dayLabel;
+        ct.text = content;
+        ct.categoryId = catVal;
+      }
+    } else {
+      var nid = 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      state.customTasks.push({
+        id: nid,
+        week: week,
+        dayLabel: dayLabel,
+        text: content,
+        categoryId: catVal
+      });
+    }
+    saveState();
+    closeModal('modalTask');
+    resetTaskModalFieldsEnabled();
+    editingTaskId = null;
+    state.currentWeek = week;
+    renderAll();
+  }
+
+  function saveCategoryModal() {
+    var name = document.getElementById('fCatName').value.trim();
+    if (!name) {
+      alert('请输入分类名称');
+      return;
+    }
+    var id = 'cat-' + Date.now();
+    state.customCategories.push({ id: id, name: name });
+    saveState();
+    document.getElementById('fCatName').value = '';
+    closeModal('modalCat');
+    renderAll();
+  }
+
+  function getSelectedWeekTaskIds() {
+    var ids = [];
+    document.querySelectorAll('.task-item .batch-check:checked').forEach(function (cb) {
+      var row = cb.closest('.task-item');
+      if (row) ids.push(row.getAttribute('data-task-id'));
+    });
+    return ids;
+  }
+
+  function wireEvents() {
+    document.getElementById('btnAddTask').addEventListener('click', function () {
+      openTaskModal(null);
+    });
+    document.getElementById('btnAddCategory').addEventListener('click', function () {
+      openModal('modalCat');
+    });
+    document.getElementById('btnSaveTask').addEventListener('click', saveTaskModal);
+    document.getElementById('btnSaveCat').addEventListener('click', saveCategoryModal);
+
+    document.querySelectorAll('[data-close]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mid = btn.getAttribute('data-close');
+        closeModal(mid);
+        if (mid === 'modalTask') {
+          resetTaskModalFieldsEnabled();
+          editingTaskId = null;
+        }
+      });
+    });
+
+    document.getElementById('modalTask').addEventListener('click', function (e) {
+      if (e.target.id === 'modalTask') {
+        closeModal('modalTask');
+        resetTaskModalFieldsEnabled();
+        editingTaskId = null;
+      }
+    });
+    document.getElementById('modalCat').addEventListener('click', function (e) {
+      if (e.target.id === 'modalCat') closeModal('modalCat');
+    });
+
+    document.getElementById('batchSelectAll').addEventListener('change', function () {
+      var on = this.checked;
+      document.querySelectorAll('#taskList .batch-check').forEach(function (cb) {
+        cb.checked = on;
+      });
+    });
+
+    document.getElementById('btnBatchCheck').addEventListener('click', function () {
+      var ids = getSelectedWeekTaskIds();
+      if (!ids.length) {
+        alert('请先勾选要批量打卡的任务（可配合「全选本周可见」）。');
+        return;
+      }
+      setBatchComplete(ids, true);
+    });
+    document.getElementById('btnBatchUncheck').addEventListener('click', function () {
+      var ids = getSelectedWeekTaskIds();
+      if (!ids.length) {
+        alert('请先勾选要取消打卡的任务。');
+        return;
+      }
+      setBatchComplete(ids, false);
+    });
+    document.getElementById('btnBatchDelete').addEventListener('click', function () {
+      var ids = getSelectedWeekTaskIds();
+      if (!ids.length) {
+        alert('请先勾选要删除的任务。');
+        return;
+      }
+      if (!confirm('确定删除选中的 ' + ids.length + ' 条任务？内置任务将标记为删除，可后续通过改代码或清数据恢复默认。')) return;
+      var i;
+      for (i = 0; i < ids.length; i++) {
+        deleteTaskById(ids[i]);
+      }
+    });
+
+    document.getElementById('fPhase').addEventListener('change', function () {
+      if (editingTaskId) return;
+      var pi = parseInt(document.getElementById('fPhase').value, 10);
+      if (isNaN(pi)) return;
+      var ws = PHASES[pi].weeks;
+      document.getElementById('fWeek').value = String(ws[0]);
+    });
+
+    document.getElementById('btnClearAll').addEventListener('click', function () {
+      if (!confirm('确定清空全部本地数据？打卡记录、自定义任务、分类、编辑与删除标记将全部丢失，且不可恢复。')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      saveState();
+      renderAll();
+    });
+  }
+
+  fillDaySelect();
+  wireEvents();
+  renderAll();
+})();
+  </script>
+</body>
+</html>
