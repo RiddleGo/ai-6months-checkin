@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15天算法考试通关计划（LeetCode中等+软件设计）</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #fff;
+      --border: #d8dee8;
+      --text: #1a2332;
+      --muted: #5c6b7f;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --radius: 8px;
+      --font: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "Cascadia Code", "Consolas", "SF Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+      padding-bottom: 3rem;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 1rem 1.1rem 2rem;
+    }
+
+    header.page-head {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 1.25rem 1.2rem;
+      margin: 0 -1.1rem 1.25rem;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+    }
+    header.page-head h1 {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+    header.page-head .sub {
+      margin-top: 0.35rem;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .plan-switch {
+      margin-top: 0.6rem;
+      font-size: 12px;
+    }
+    .plan-switch a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .plan-switch a:hover { text-decoration: underline; }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      margin-top: 0.85rem;
+      font-size: 13px;
+    }
+    .stats strong { font-family: var(--mono); color: var(--accent); }
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+    }
+    .progress-wrap label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #3b82f6);
+      border-radius: 4px;
+      transition: width 0.35s ease;
+    }
+
+    .phase {
+      margin-bottom: 1.75rem;
+    }
+    .phase-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 0.5rem 0.75rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin-bottom: 0.85rem;
+    }
+
+    .day-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+    .day-head {
+      padding: 0.65rem 0.9rem;
+      font-weight: 600;
+      font-size: 13px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .task-list { list-style: none; }
+    .task-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.85rem;
+      border-bottom: 1px solid #eef2f7;
+      transition: background 0.12s;
+    }
+    .task-list li:last-child { border-bottom: none; }
+    .task-list li:hover { background: #fafbfc; }
+
+    .task-list li.done {
+      background: var(--success-bg);
+    }
+    .task-list li.done .task-text {
+      color: var(--success);
+      text-decoration: line-through;
+    }
+
+    .task-list input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 13.5px;
+      word-break: break-word;
+    }
+
+    .btn-del {
+      flex-shrink: 0;
+      padding: 0.2rem 0.45rem;
+      font-size: 11px;
+      border: 1px solid #fecaca;
+      background: #fff;
+      color: var(--danger);
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-del:hover { background: #fef2f2; }
+
+    .add-panel {
+      margin-top: 1.5rem;
+      padding: 1rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .add-panel h2 {
+      font-size: 14px;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    .add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .add-row select {
+      padding: 0.45rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+    }
+    .add-row input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.45rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .btn-add {
+      padding: 0.45rem 0.9rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .btn-add:hover { filter: brightness(1.05); }
+
+    .footer-tools {
+      margin-top: 1rem;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-tools button {
+      margin-left: 0.5rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 11px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>15天算法考试通关计划（LeetCode中等+软件设计）</h1>
+      <p class="sub">纯前端 · localStorage 持久化 · 双击 HTML 即可使用</p>
+      <p class="plan-switch"><a href="ai-6months-checkin.html">→ 6个月 AI 学习计划（海思NPU+大模型）</a></p>
+      <div class="stats">
+        <span>总任务 <strong id="statTotal">0</strong></span>
+        <span>已完成 <strong id="statDone">0</strong></span>
+        <div class="progress-wrap">
+          <label>完成进度</label>
+          <div class="bar"><i id="statBar" style="width:0%"></i></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"></main>
+
+    <section class="add-panel">
+      <h2>添加自定义任务</h2>
+      <div class="add-row">
+        <select id="addDay" aria-label="选择天数"></select>
+        <input type="text" id="addText" placeholder="输入任务内容…" maxlength="2000" />
+        <button type="button" class="btn-add" id="btnAdd">添加</button>
+      </div>
+      <div class="footer-tools">
+        数据保存在本机浏览器。
+        <button type="button" id="btnClear">清空全部进度与自定义任务</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'algo-15-checkin-v1';
+
+  /** 三阶段分组 */
+  var PHASES = [
+    { name: '筑基期（Day1–4）', days: [1, 2, 3, 4] },
+    { name: '强化刷题期（Day5–11）', days: [5, 6, 7, 8, 9, 10, 11] },
+    { name: '冲刺模拟期（Day12–15）', days: [12, 13, 14, 15] }
+  ];
+
+  /**
+   * 每日任务正文（题号与名称与用户提供的清单一致）
+   * id 前缀 b-{day}-{slot}
+   */
+  var BUILTIN_LINES = {
+    1: [
+      '默写：二分查找模板',
+      '默写：链表反转、快慢指针模板',
+      'LeetCode 704 二分查找',
+      'LeetCode 206 反转链表',
+      'LeetCode 141 环形链表',
+      'LeetCode 232 用栈实现队列',
+      '复盘边界问题：数组越界、空指针'
+    ],
+    2: [
+      '默写二叉树前/中/后/层序遍历递归+迭代模板',
+      '默写DFS、BFS通用模板',
+      'LeetCode 94 二叉树中序遍历',
+      'LeetCode 102 二叉树层序遍历',
+      'LeetCode 104 二叉树最大深度',
+      'LeetCode 199 二叉树右视图',
+      '理解递归三要素：终止条件、递归调用、回溯逻辑'
+    ],
+    3: [
+      '默写：双指针、滑动窗口模板',
+      'LeetCode 1 两数之和',
+      'LeetCode 242 有效的字母异位词',
+      'LeetCode 344 反转字符串',
+      'LeetCode 3 无重复字符的最长子串',
+      '总结滑动窗口：什么时候扩窗口、什么时候缩窗口'
+    ],
+    4: [
+      '默写快排、归并排序思想',
+      '默写DP五部曲 & 爬楼梯模板',
+      'LeetCode 912 排序数组',
+      'LeetCode 70 爬楼梯',
+      'LeetCode 121 买卖股票的最佳时机',
+      'LeetCode 674 最长连续递增序列',
+      '理解DP状态定义与转移方程'
+    ],
+    5: [
+      '复习滑动窗口模板',
+      'LeetCode 15 三数之和',
+      'LeetCode 11 盛最多水的容器',
+      'LeetCode 438 找到字符串中所有字母异位词',
+      'LeetCode 5 最长回文子串',
+      '闭卷独立完成，每题写思路注释'
+    ],
+    6: [
+      '复习二叉树遍历',
+      'LeetCode 103 二叉树锯齿形层序遍历',
+      'LeetCode 236 二叉树的最近公共祖先',
+      'LeetCode 105 从前序与中序遍历构造二叉树',
+      'LeetCode 113 路径总和II',
+      '尝试递归+迭代两种写法'
+    ],
+    7: [
+      '复习链表操作技巧（虚拟头节点、快慢指针）',
+      'LeetCode 2 两数相加',
+      'LeetCode 92 反转链表II',
+      'LeetCode 24 两两交换链表节点',
+      'LeetCode 19 删除链表的倒数第N个结点',
+      'LeetCode 143 重排链表',
+      '避免空指针错误'
+    ],
+    8: [
+      '复习字符串处理技巧',
+      'LeetCode 49 字母异位词分组',
+      'LeetCode 8 字符串转换整数(atoi)',
+      'LeetCode 20 有效的括号',
+      'LeetCode 567 字符串的排列',
+      '总结高频字符串套路'
+    ],
+    9: [
+      '默写回溯模板',
+      'LeetCode 46 全排列',
+      'LeetCode 78 子集',
+      'LeetCode 39 组合总和',
+      'LeetCode 22 括号生成',
+      'LeetCode 200 岛屿数量',
+      '理解回溯“选择、撤销、剪枝”'
+    ],
+    10: [
+      '默写DP五部曲',
+      'LeetCode 198 打家劫舍',
+      'LeetCode 53 最大子数组和',
+      'LeetCode 300 最长递增子序列',
+      'LeetCode 62 不同路径',
+      'LeetCode 322 零钱兑换',
+      '独立推导状态转移方程'
+    ],
+    11: [
+      '复习二分边界、贪心思想',
+      'LeetCode 55 跳跃游戏',
+      'LeetCode 34 在排序数组中查找元素的第一个和最后一个位置',
+      'LeetCode 33 搜索旋转排序数组',
+      'LeetCode 215 数组中的第K个最大元素',
+      '总结二分常见变形题模板'
+    ],
+    12: [
+      '学习软件设计四步法：需求→结构→接口→边界',
+      'LeetCode 146 LRU 缓存',
+      'LeetCode 155 最小栈',
+      'LeetCode 622 设计循环队列',
+      'LeetCode 706 设计哈希映射',
+      '写完整可运行代码，处理异常'
+    ],
+    13: [
+      '进阶设计：LeetCode 295 数据流的中位数',
+      '模拟考试：2道中等算法随机题',
+      '模拟考试：1道软件设计题',
+      '计时训练，闭卷完成'
+    ],
+    14: [
+      '完整模拟考试：90分钟完成 2算法+1设计',
+      '逐题批改，分析错误原因',
+      '重做之前所有错题',
+      '默写所有高频算法模板'
+    ],
+    15: [
+      '复习薄弱题型，不刷新题',
+      '快速过一遍所有模板、错题要点',
+      '制定考试策略：先易后难、先核心后边界、防超时',
+      '保持手感，调整心态'
+    ]
+  };
+
+  var DAY_TITLES = {
+    1: '筑基期 · Day1｜数组、链表、栈队列',
+    2: '筑基期 · Day2｜二叉树与DFS/BFS',
+    3: '筑基期 · Day3｜哈希表、双指针、滑动窗口',
+    4: '筑基期 · Day4｜排序、贪心、DP入门',
+    5: '强化刷题期 · Day5｜双指针 & 滑动窗口',
+    6: '强化刷题期 · Day6｜二叉树 & 递归',
+    7: '强化刷题期 · Day7｜链表专项',
+    8: '强化刷题期 · Day8｜哈希表 & 字符串',
+    9: '强化刷题期 · Day9｜DFS/BFS & 回溯',
+    10: '强化刷题期 · Day10｜动态规划 DP',
+    11: '强化刷题期 · Day11｜贪心、二分、排序',
+    12: '冲刺期 · Day12｜软件设计题专项',
+    13: '冲刺期 · Day13｜设计题进阶 + 套题训练',
+    14: '冲刺期 · Day14｜全真模拟 + 错题复盘',
+    15: '冲刺期 · Day15｜查漏补缺 + 考试策略'
+  };
+
+  function builtinId(day, slot) {
+    return 'b-' + day + '-' + slot;
+  }
+
+  function defaultState() {
+    return {
+      version: 1,
+      completed: {},
+      deletedBuiltin: {},
+      customTasks: []
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      var s = JSON.parse(raw);
+      var d = defaultState();
+      if (s.completed && typeof s.completed === 'object') d.completed = s.completed;
+      if (s.deletedBuiltin && typeof s.deletedBuiltin === 'object') d.deletedBuiltin = s.deletedBuiltin;
+      if (Array.isArray(s.customTasks)) d.customTasks = s.customTasks;
+      return d;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      alert('无法写入本地存储。');
+    }
+  }
+
+  var state = loadState();
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /** 当前所有应显示的任务：{ id, day, text, builtin } */
+  function collectTasks() {
+    var list = [];
+    var day, lines, i, id, t;
+    for (day = 1; day <= 15; day++) {
+      lines = BUILTIN_LINES[day] || [];
+      for (i = 0; i < lines.length; i++) {
+        id = builtinId(day, i);
+        if (state.deletedBuiltin[id]) continue;
+        list.push({ id: id, day: day, text: lines[i], builtin: true });
+      }
+    }
+    for (i = 0; i < state.customTasks.length; i++) {
+      t = state.customTasks[i];
+      list.push({ id: t.id, day: t.day, text: t.text, builtin: false });
+    }
+    list.sort(function (a, b) {
+      if (a.day !== b.day) return a.day - b.day;
+      if (a.builtin !== b.builtin) return a.builtin ? -1 : 1;
+      return a.id.localeCompare(b.id);
+    });
+    return list;
+  }
+
+  function getAllDescriptors() {
+    return collectTasks();
+  }
+
+  function updateStats() {
+    var all = getAllDescriptors();
+    var total = all.length;
+    var done = 0;
+    var j;
+    for (j = 0; j < all.length; j++) {
+      if (state.completed[all[j].id]) done++;
+    }
+    var pct = total ? Math.round((done / total) * 1000) / 10 : 0;
+    document.getElementById('statTotal').textContent = String(total);
+    document.getElementById('statDone').textContent = String(done);
+    document.getElementById('statBar').style.width = pct + '%';
+  }
+
+  function toggleTask(id) {
+    if (state.completed[id]) delete state.completed[id];
+    else state.completed[id] = true;
+    saveState();
+    render();
+  }
+
+  function deleteTask(id) {
+    if (!confirm('确定删除该任务？')) return;
+    if (id.indexOf('b-') === 0) {
+      state.deletedBuiltin[id] = true;
+      delete state.completed[id];
+    } else {
+      state.customTasks = state.customTasks.filter(function (t) { return t.id !== id; });
+      delete state.completed[id];
+    }
+    saveState();
+    render();
+  }
+
+  function render() {
+    var main = document.getElementById('main');
+    var html = '';
+    var pi, phase, di, day, dayTitle, lines, i, id, tasksForDay, customForDay, j, item;
+
+    for (pi = 0; pi < PHASES.length; pi++) {
+      phase = PHASES[pi];
+      html += '<section class="phase"><div class="phase-title">' + escapeHtml(phase.name) + '</div>';
+
+      for (di = 0; di < phase.days.length; di++) {
+        day = phase.days[di];
+        dayTitle = DAY_TITLES[day] || ('Day ' + day);
+        html += '<div class="day-block"><div class="day-head">' + escapeHtml(dayTitle) + '</div><ul class="task-list">';
+
+        lines = BUILTIN_LINES[day] || [];
+        for (i = 0; i < lines.length; i++) {
+          id = builtinId(day, i);
+          if (state.deletedBuiltin[id]) continue;
+          item = { id: id, text: lines[i], builtin: true };
+          html += renderTaskRow(item);
+        }
+
+        for (j = 0; j < state.customTasks.length; j++) {
+          if (state.customTasks[j].day !== day) continue;
+          item = {
+            id: state.customTasks[j].id,
+            text: state.customTasks[j].text,
+            builtin: false
+          };
+          html += renderTaskRow(item);
+        }
+
+        html += '</ul></div>';
+      }
+      html += '</section>';
+    }
+
+    main.innerHTML = html;
+
+    main.querySelectorAll('.task-cb').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        toggleTask(cb.getAttribute('data-id'));
+      });
+    });
+    main.querySelectorAll('.btn-del').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        deleteTask(btn.getAttribute('data-id'));
+      });
+    });
+
+    updateStats();
+  }
+
+  function renderTaskRow(item) {
+    var done = !!state.completed[item.id];
+    var cls = done ? ' class="done"' : '';
+    return (
+      '<li' + cls + ' data-id="' + escapeHtml(item.id) + '">' +
+      '<input type="checkbox" class="task-cb" data-id="' + escapeHtml(item.id) + '" ' + (done ? 'checked ' : '') + '/>' +
+      '<span class="task-text">' + escapeHtml(item.text) + '</span>' +
+      '<button type="button" class="btn-del" data-id="' + escapeHtml(item.id) + '">删除</button>' +
+      '</li>'
+    );
+  }
+
+  function fillDaySelect() {
+    var sel = document.getElementById('addDay');
+    sel.innerHTML = '';
+    var d;
+    for (d = 1; d <= 15; d++) {
+      var o = document.createElement('option');
+      o.value = String(d);
+      o.textContent = 'Day ' + d;
+      sel.appendChild(o);
+    }
+  }
+
+  function addCustomTask() {
+    var day = parseInt(document.getElementById('addDay').value, 10);
+    var text = document.getElementById('addText').value.trim();
+    if (!text) {
+      alert('请输入任务内容');
+      return;
+    }
+    var nid = 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+    state.customTasks.push({ id: nid, day: day, text: text });
+    document.getElementById('addText').value = '';
+    saveState();
+    render();
+  }
+
+  document.getElementById('btnAdd').addEventListener('click', addCustomTask);
+  document.getElementById('addText').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') addCustomTask();
+  });
+
+  document.getElementById('btnClear').addEventListener('click', function () {
+    if (!confirm('确定清空？打卡、删除标记与自定义任务将全部丢失。')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    saveState();
+    render();
+  });
+
+  fillDaySelect();
+  render();
+})();
+  </script>
+</body>
+</html>
